@@ -3,13 +3,10 @@ namespace Library;
 public sealed class LibraryService
 {
     private readonly IBookRepository _bookRepository;
-    private readonly IQueryRepository _queryRepository;
 
-    public LibraryService(IBookRepository bookRepository, IQueryRepository queryRepository)
-    {
-        _bookRepository = bookRepository;
-        _queryRepository =  queryRepository;
-    } 
+    public LibraryService(IBookRepository bookRepository)
+        => _bookRepository = bookRepository;
+    
     
     public bool AddBook(string title, string author, int year, string code) 
         => _bookRepository.AddBook(new Book(title, author, year, code));  
@@ -17,11 +14,11 @@ public sealed class LibraryService
     public bool DeleteBook(string code) =>  _bookRepository.DeleteBook(code);
     
     
-    public Book? GetBookByAuthor(string author) => _queryRepository.GetBookByAuthor(author);
+    public Book? GetBookByAuthor(string author) => _bookRepository.GetBookByAuthor(author);
 
-    public Book? GetBookByTitle(string title) => _queryRepository.GetBookByTitle(title);
+    public Book? GetBookByTitle(string title) => _bookRepository.GetBookByTitle(title);
     
-    public IReadOnlyDictionary<string, Book> GetAllBooks() => _queryRepository.GetAllBooks();
+    public IReadOnlyDictionary<string, Book> GetAllBooks() => _bookRepository.GetAllBooks();
     
     public bool GiveBook(string code) => _bookRepository.GiveBook(code);
     

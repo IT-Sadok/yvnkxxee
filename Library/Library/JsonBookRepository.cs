@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Library;
 
-public sealed class JsonBookRepository : IBookRepository, IQueryRepository
+public sealed class JsonBookRepository : IBookRepository
 {
     private readonly Dictionary<string, Book> _books;
     private readonly string _filePath;
