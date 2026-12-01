@@ -2,11 +2,11 @@ using System.Text.Json;
 
 namespace Library;
 
-public sealed class JsonBookRepository : IBookRepository
+public sealed class JsonBookRepository : IBookRepository, IQueryRepository
 {
     private readonly Dictionary<string, Book> _books;
     private readonly string _filePath;
-
+    
     public JsonBookRepository(string fileName, string folderName)
     {
         Directory.CreateDirectory(folderName);
@@ -55,8 +55,7 @@ public sealed class JsonBookRepository : IBookRepository
         SaveChanges();
         return true;
     }
-
-//    
+    
     public Book? GetBookByAuthor(string author)
     {
         if(string.IsNullOrWhiteSpace(author))

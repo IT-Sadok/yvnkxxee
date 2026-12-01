@@ -1,6 +1,7 @@
 ﻿using Library;
 
-LibraryService library = new LibraryService(new JsonBookRepository("books.json", "data"));
+var repository = new JsonBookRepository("books.json", "data");
+LibraryService library = new LibraryService(repository, repository);
 
 bool isRunning = true;
 
