@@ -15,7 +15,7 @@ public sealed class ViewAllBooksCommand : ICommand
         var books = await _booksService.GetBooksAsync();
         
         if(books.Count == 0)
-            Console.WriteLine("Library is empty.");   
+            ConsoleUi.EmptyLibraryError();
 
         foreach(var book in books.Values)
             ConsoleUi.PrintBookInfo(book);

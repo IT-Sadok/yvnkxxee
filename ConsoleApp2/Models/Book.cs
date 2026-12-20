@@ -11,7 +11,6 @@ public sealed class Book
     
     [JsonInclude]
     public int Counter { get; private set; } = 0;
-    private readonly object _lock = new();
 
     public Book(string title, string author, int id)
     {
@@ -33,11 +32,9 @@ public sealed class Book
         if (string.IsNullOrWhiteSpace(title))
             throw new ArgumentException("Title is null or empty.", nameof(title));
         
-        lock (_lock)
-        {
-            Title = title;
-            Counter++;
-        }
+        Title = title;
+        Counter++;
+        
     }
     
     public void ChangeAuthor(string author)
@@ -45,19 +42,14 @@ public sealed class Book
         if (string.IsNullOrWhiteSpace(author))
             throw new ArgumentException("Author is null or empty.", nameof(author));
         
-        lock (_lock)
-        {
-            Author = author;
-            Counter++;
-        }
+        Author = author;
+        Counter++;
+        
     }
     
     public string GetBookInformation()
     {
-        lock (_lock)
-        {
-            return $"Title: {Title},  Author: {Author}, Id: {Id}. Count of changes: {Counter}";
-        }
+        return $"Title: {Title},  Author: {Author}, Id: {Id}. Count of changes: {Counter}";
     }
     
 }

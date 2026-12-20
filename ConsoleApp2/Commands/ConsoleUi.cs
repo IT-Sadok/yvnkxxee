@@ -66,6 +66,8 @@ public static class ConsoleUi
         Console.WriteLine("==================================");
     }
     
+    public static void EmptyLibraryError() =>  Console.WriteLine("Library is empty."); 
+    
     public static void ClearConsole() => Console.Clear();
 
 }
