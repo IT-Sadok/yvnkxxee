@@ -1,0 +1,6 @@
+@PropertyAdmin.Api_HostAddress = http://localhost:5190
+
+GET {{PropertyAdmin.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
